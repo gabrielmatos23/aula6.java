@@ -1,0 +1,44 @@
+public class Forma {
+    String cor;
+    boolean preenchida;
+}
+
+public class Retangulo extends Forma {
+    double largura;
+    double altura;
+
+    public double calcularArea() {
+        return largura * altura;
+    }
+}
+
+public class Circulo extends Forma {
+    double raio;
+
+    public double calcularArea() {
+        return Math.PI * raio * raio;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Retangulo r = new Retangulo();
+        r.cor = "Azul";
+        r.preenchida = true;
+        r.largura = 5.0;
+        r.altura = 3.0;
+
+        Circulo c = new Circulo();
+        c.cor = "Vermelho";
+        c.preenchida = false;
+        c.raio = 4.0;
+
+        System.out.println("Retângulo:");
+        System.out.println("Cor: " + r.cor + " | Preenchida: " + r.preenchida);
+        System.out.println("Área: " + r.calcularArea());
+
+        System.out.println("\nCírculo:");
+        System.out.println("Cor: " + c.cor + " | Preenchida: " + c.preenchida);
+        System.out.println("Área: " + c.calcularArea());
+    }
+}
